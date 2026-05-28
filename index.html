@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GN Motors — Attendance</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Attendance" />
+  <meta name="theme-color" content="#1a1a2e" />
+
+  <!-- Auto redirect after 2 seconds -->
+  <meta http-equiv="refresh" content="2;url=https://script.google.com/macros/s/AKfycby8KbV8YUztaVqF8FaK7giFkoH7nnqpwte39Zs_cq5QhGhD9wG3ovFOBeyAScNt7ZgWyQ/exec" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=DM+Sans:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --accent: #4361ee;
+      --accent2: #4cc9f0;
+      --text: #e8e8f0;
+      --muted: #7b7b99;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(67,97,238,0.15) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+      animation: float1 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(76,201,240,0.1) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      border-radius: 50%;
+      animation: float2 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,-40px)} }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(67,97,238,0.3);
+      border-radius: 24px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 340px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 0 60px rgba(67,97,238,0.12), 0 20px 40px rgba(0,0,0,0.4);
+      animation: cardIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .logo {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 8px 24px rgba(67,97,238,0.4);
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%,100% { box-shadow: 0 8px 24px rgba(67,97,238,0.4); }
+      50%      { box-shadow: 0 8px 36px rgba(67,97,238,0.7); }
+    }
+
+    h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 300;
+      margin-bottom: 36px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Progress ring */
+    .progress-wrap {
+      position: relative;
+      width: 80px; height: 80px;
+      margin: 0 auto 24px;
+    }
+
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring__bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.07);
+      stroke-width: 4;
+    }
+
+    .progress-ring__circle {
+      fill: none;
+      stroke: url(#grad);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: fillRing 2s linear forwards;
+    }
+
+    @keyframes fillRing {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .progress-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 28px;
+    }
+
+    .status-text {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .status-text span {
+      color: var(--accent2);
+      font-weight: 400;
+    }
+
+    .manual-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--accent), #3f37c9);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(67,97,238,0.35);
+    }
+
+    .manual-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(67,97,238,0.5);
+    }
+
+    .manual-btn:active {
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 11px;
+      color: rgba(123,123,153,0.6);
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">GN</div>
+  <h1>GN MOTORS</h1>
+  <p class="subtitle">Employee Attendance System</p>
+
+  <div class="progress-wrap">
+    <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4361ee"/>
+          <stop offset="100%" stop-color="#4cc9f0"/>
+        </linearGradient>
+      </defs>
+      <circle class="progress-ring__bg" cx="40" cy="40" r="35"/>
+      <circle class="progress-ring__circle" cx="40" cy="40" r="35"/>
+    </svg>
+    <div class="progress-icon">⏱️</div>
+  </div>
+
+  <p class="status-text">Redirecting in <span>2 seconds...</span></p>
+
+  <a class="manual-btn"
+     href="https://script.google.com/macros/s/AKfycby8KbV8YUztaVqF8FaK7giFkoH7nnqpwte39Zs_cq5QhGhD9wG3ovFOBeyAScNt7ZgWyQ/exec"
+     id="openBtn">
+    Open Now →
+  </a>
+
+  <p class="footer-note">gnmotors.net · Attendance Portal</p>
+</div>
+
+<script>
+  // Countdown display
+  let secs = 2;
+  const spanEl = document.querySelector('.status-text span');
+  const interval = setInterval(() => {
+    secs--;
+    if (secs <= 0) {
+      spanEl.textContent = 'Opening...';
+      clearInterval(interval);
+    } else {
+      spanEl.textContent = secs + ' seconds...';
+    }
+  }, 1000);
+
+  // Redirect (backup in case meta refresh doesn't fire)
+  setTimeout(() => {
+    window.location.replace(
+      'https://script.google.com/macros/s/AKfycby8KbV8YUztaVqF8FaK7giFkoH7nnqpwte39Zs_cq5QhGhD9wG3ovFOBeyAScNt7ZgWyQ/exec'
+    );
+  }, 2000);
+</script>
+
+</body>
+</html>
